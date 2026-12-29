@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio de Pontieux Mathys, étudiant à Epitech en formation.">
+    <link rel="stylesheet" href="style.css">
+    <title>Pontieux Mathys | Portfolio</title>
+</head>
+
+<body>
+    <header>
+        <nav class="conteneur">
+            <a class="logo" href="#accueil" aria-label="Pontieux Mathys, accueil">
+                <img src="logo-feuille.svg" alt="">
+                Pontieux Mathys
+            </a>
+            <ul>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="accueil" class="hero">
+            <div class="conteneur">
+                <p class="intro">Étudiant à Epitech, à la recherche d’un stage.</p>
+                <h1>Pontieux <span>Mathys</span></h1>
+                <p class="description">Quelques projets réalisés pendant ma formation.</p>
+                <div class="liens-hero">
+                    <a class="bouton" href="#projets">Voir mes projets</a>
+                    <a class="lien" href="#contact">Contact</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="competences" class="section conteneur">
+            <h2>Compétences</h2>
+            <ul class="liste-competences">
+                <li>C</li>
+                <li>Git</li>
+                <li>Linux</li>
+                <li>HTML et CSS</li>
+                <li>JavaScript</li>
+                <li>Makefile</li>
+                <li>CSFML</li>
+            </ul>
+        </section>
+
+        <section id="projets" class="section conteneur">
+            <h2>Projets</h2>
+            <div class="commandes-projets">
+                <button
+                    class="fleche-projet"
+                    id="projet-precedent"
+                    type="button"
+                    aria-label="Afficher les projets précédents"
+                    aria-controls="liste-projets"
+                    disabled
+                >
+                    ←
+                </button>
+                <button
+                    class="fleche-projet"
+                    id="projet-suivant"
+                    type="button"
+                    aria-label="Afficher les projets suivants"
+                    aria-controls="liste-projets"
+                    disabled
+                >
+                    →
+                </button>
+            </div>
+
+            <div
+                class="defilement-projets"
+                id="liste-projets"
+                role="region"
+                aria-label="Liste des projets"
+                tabindex="0"
+            >
+                <div class="projets">
+                    <!-- Pour ajouter un projet, copie un bloc article et modifie son contenu. -->
+                    <article class="projet">
+                        <span class="etiquette epitech">Epitech</span>
+                        <h3>my_printf</h3>
+                        <p>Recréation de la fonction printf en C.</p>
+                        <p class="technologies">C · Makefile</p>
+                        <a
+                            class="projet-lien"
+                            href="https://github.com/VOTRE-PSEUDO/my_printf"
+                        >
+                            Voir le code sur GitHub
+                        </a>
+                    </article>
+
+                    <article class="projet">
+                        <span class="etiquette epitech">Epitech</span>
+                        <h3>my_hunter</h3>
+                        <p>Jeu en C avec CSFML.</p>
+                        <p class="technologies">C · CSFML</p>
+                        <a
+                            class="projet-lien"
+                            href="https://github.com/VOTRE-PSEUDO/my_hunter"
+                        >
+                            Voir le code sur GitHub
+                        </a>
+                    </article>
+
+                    <article class="projet">
+                        <span class="etiquette perso">Projet perso</span>
+                        <h3>Ce portfolio</h3>
+                        <p>Site personnel réalisé en HTML et CSS.</p>
+                        <p class="technologies">HTML · CSS</p>
+                        <a
+                            class="projet-lien"
+                            href="https://github.com/VOTRE-PSEUDO/portfolio"
+                        >
+                            Voir le code sur GitHub
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section conteneur contact">
+            <h2>Contact</h2>
+            <p>Je suis disponible pour un stage.</p>
+
+            <div class="coordonnees">
+                <div class="coordonnee">
+                    <h3>LinkedIn</h3>
+                    <a href="https://www.linkedin.com/in/VOTRE-PSEUDO/">
+                        Voir mon profil LinkedIn
+                    </a>
+                </div>
+
+                <div class="coordonnee">
+                    <h3>Téléphone</h3>
+                    <a href="tel:+33665045282">06 65 04 52 82</a>
+                </div>
+
+                <div class="coordonnee">
+                    <h3>E-mail</h3>
+                    <a href="mailto:mathys.pontieux@epitech.eu">
+                        mathys.pontieux@epitech.eu
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="conteneur">© 2026 Pontieux Mathys</footer>
+
+    <script>
+        const listeProjets = document.querySelector("#liste-projets");
+        const boutonPrecedent = document.querySelector("#projet-precedent");
+        const boutonSuivant = document.querySelector("#projet-suivant");
+        const comportementDefilement = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+            ? "auto"
+            : "smooth";
+
+        function largeurCarteEtEspace() {
+            const premiereCarte = listeProjets.querySelector(".projet");
+            const espaceEntreCartes = parseFloat(
+                getComputedStyle(listeProjets.querySelector(".projets")).gap
+            );
+
+            return premiereCarte.getBoundingClientRect().width + espaceEntreCartes;
+        }
+
+        function mettreAJourFleches() {
+            const dernierePosition =
+                listeProjets.scrollWidth - listeProjets.clientWidth;
+
+            boutonPrecedent.disabled = listeProjets.scrollLeft <= 1;
+            boutonSuivant.disabled =
+                listeProjets.scrollLeft >= dernierePosition - 1;
+        }
+
+        boutonPrecedent.addEventListener("click", () => {
+            listeProjets.scrollBy({
+                left: -largeurCarteEtEspace(),
+                behavior: comportementDefilement
+            });
+        });
+
+        boutonSuivant.addEventListener("click", () => {
+            listeProjets.scrollBy({
+                left: largeurCarteEtEspace(),
+                behavior: comportementDefilement
+            });
+        });
+
+        listeProjets.addEventListener("scroll", mettreAJourFleches);
+        window.addEventListener("resize", mettreAJourFleches);
+        mettreAJourFleches();
+    </script>
+</body>
+</html>

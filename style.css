@@ -1,0 +1,364 @@
+:root {
+    --vert: #18534F;
+    --vert-fonce: #0C3330;
+    --vert-clair: #E5F0EB;
+    --vert-accent: #9DCDB5;
+    --sable: #F4E8C8;
+    --texte: #202624;
+    --texte-secondaire: #58635F;
+    --fond: #FAFBFA;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+.conteneur {
+    width: min(100% - 40px, 960px);
+    margin: 0 auto;
+}
+
+header {
+    background: #fff;
+    border-bottom: 1px solid #E2E8E6;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 68px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--vert-fonce);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 30px;
+    height: 30px;
+}
+
+nav ul {
+    display: flex;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a:not(.logo) {
+    color: var(--texte-secondaire);
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: var(--vert);
+}
+
+.hero {
+    padding: 88px 0;
+    background: var(--vert-fonce);
+    color: #fff;
+    border-bottom: 5px solid var(--vert-accent);
+}
+
+.intro {
+    margin: 0 0 16px;
+    color: #C8D8D5;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2.8rem, 8vw, 4.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+h1 span {
+    color: var(--vert-accent);
+}
+
+.description {
+    margin: 20px 0 28px;
+    color: #D5E0DE;
+    font-size: 1.1rem;
+}
+
+.liens-hero {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.bouton {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 4px;
+    background: var(--sable);
+    color: var(--vert-fonce);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.bouton:hover {
+    background: #fff;
+}
+
+.lien {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.section {
+    padding-top: 64px;
+}
+
+h2 {
+    margin: 0 0 22px;
+    color: var(--vert-fonce);
+    font-size: 1.8rem;
+    line-height: 1.25;
+}
+
+.liste-competences {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.liste-competences li {
+    padding: 6px 12px;
+    border: 1px solid #CFDFD7;
+    border-radius: 4px;
+    background: var(--vert-clair);
+    color: var(--vert-fonce);
+}
+
+.commandes-projets {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.fleche-projet {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #D9E3E0;
+    border-radius: 4px;
+    background: #fff;
+    color: var(--vert-fonce);
+    font: inherit;
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+.fleche-projet:hover:not(:disabled) {
+    background: var(--vert-clair);
+}
+
+.fleche-projet:disabled {
+    color: #AAB4B0;
+    cursor: not-allowed;
+}
+
+.defilement-projets {
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--vert-accent) var(--vert-clair);
+    scrollbar-width: thin;
+}
+
+.projets {
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+    padding-bottom: 10px;
+}
+
+.projet {
+    display: flex;
+    flex: 0 0 calc((100% - 32px) / 3);
+    flex-direction: column;
+    padding: 20px;
+    border: 1px solid #D9E3E0;
+    border-radius: 4px;
+    background: #fff;
+    scroll-snap-align: start;
+}
+
+.etiquette {
+    align-self: flex-start;
+    margin-bottom: 12px;
+    padding: 3px 9px;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.etiquette.epitech {
+    background: var(--vert-clair);
+    color: var(--vert-fonce);
+}
+
+.etiquette.perso {
+    background: #F4E8C8;
+    color: #654F19;
+}
+
+.projet h3 {
+    margin: 0 0 8px;
+    color: var(--vert);
+    font-size: 1.2rem;
+}
+
+.projet p {
+    margin: 0;
+}
+
+.projet .technologies {
+    margin-top: 16px;
+    color: var(--texte-secondaire);
+    font-size: 0.9rem;
+}
+
+.projet-lien {
+    display: inline-block;
+    margin-top: auto;
+    padding-top: 20px;
+    color: var(--vert);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.projet-lien:hover {
+    color: var(--vert-fonce);
+}
+
+.contact {
+    padding-bottom: 64px;
+}
+
+.contact p {
+    margin: 0;
+    color: var(--texte-secondaire);
+}
+
+.coordonnees {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.coordonnee {
+    padding: 16px;
+    border-radius: 4px;
+    background: var(--vert-clair);
+}
+
+.coordonnee h3 {
+    margin: 0 0 4px;
+    color: var(--vert);
+    font-size: 1rem;
+}
+
+.coordonnee p {
+    font-size: 0.9rem;
+}
+
+.coordonnee a {
+    color: var(--vert);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
+footer {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    border-top: 1px solid #E2E8E6;
+    color: var(--texte-secondaire);
+    font-size: 0.9rem;
+}
+
+a:focus-visible {
+    outline: 2px solid #70B99A;
+    outline-offset: 4px;
+}
+
+button:focus-visible,
+.defilement-projets:focus-visible {
+    outline: 2px solid var(--vert);
+    outline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+    .hero {
+        padding: 64px 0;
+    }
+
+    .projet {
+        flex-basis: 85%;
+    }
+
+    .coordonnees {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding-top: 48px;
+    }
+
+    .contact {
+        padding-bottom: 48px;
+    }
+}
+
+@media (max-width: 480px) {
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 12px 0;
+    }
+
+    nav ul {
+        gap: 16px;
+    }
+
+    .conteneur {
+        width: min(100% - 32px, 960px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html,
+    .defilement-projets {
+        scroll-behavior: auto;
+    }
+}
