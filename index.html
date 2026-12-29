@@ -85,26 +85,13 @@
                 <div class="projets">
                     <!-- Pour ajouter un projet, copie un bloc article et modifie son contenu. -->
                     <article class="projet">
-                        <span class="etiquette epitech">Epitech</span>
-                        <h3>my_printf</h3>
-                        <p>Recréation de la fonction printf en C.</p>
-                        <p class="technologies">C · Makefile</p>
+                        <span class="etiquette perso">Projet perso</span>
+                        <h3>DevDeck</h3>
+                        <p>Tableau de bord pour développeur inspiré du Stream Deck : statistiques Git, gestion de projets, actions rapides et minuteur.</p>
+                        <p class="technologies">Python · Flask · HTML · CSS · JavaScript</p>
                         <a
                             class="projet-lien"
-                            href="https://github.com/VOTRE-PSEUDO/my_printf"
-                        >
-                            Voir le code sur GitHub
-                        </a>
-                    </article>
-
-                    <article class="projet">
-                        <span class="etiquette epitech">Epitech</span>
-                        <h3>my_hunter</h3>
-                        <p>Jeu en C avec CSFML.</p>
-                        <p class="technologies">C · CSFML</p>
-                        <a
-                            class="projet-lien"
-                            href="https://github.com/VOTRE-PSEUDO/my_hunter"
+                            href="https://github.com/PontieuxMathys/Devdeck"
                         >
                             Voir le code sur GitHub
                         </a>
@@ -112,12 +99,12 @@
 
                     <article class="projet">
                         <span class="etiquette perso">Projet perso</span>
-                        <h3>Ce portfolio</h3>
-                        <p>Site personnel réalisé en HTML et CSS.</p>
-                        <p class="technologies">HTML · CSS</p>
+                        <h3>Portfolio</h3>
+                        <p>Mon site personnel, celui que vous consultez.</p>
+                        <p class="technologies">HTML · CSS · JavaScript</p>
                         <a
                             class="projet-lien"
-                            href="https://github.com/VOTRE-PSEUDO/portfolio"
+                            href="https://github.com/PontieuxMathys/Portfolio"
                         >
                             Voir le code sur GitHub
                         </a>
@@ -177,6 +164,10 @@
         function mettreAJourFleches() {
             const dernierePosition =
                 listeProjets.scrollWidth - listeProjets.clientWidth;
+
+            // Masque les flèches quand toutes les cartes sont visibles
+            document.querySelector(".commandes-projets").style.display =
+                dernierePosition <= 1 ? "none" : "flex";
 
             boutonPrecedent.disabled = listeProjets.scrollLeft <= 1;
             boutonSuivant.disabled =
