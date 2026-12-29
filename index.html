@@ -128,7 +128,8 @@
 
                 <div class="coordonnee">
                     <h3>Téléphone</h3>
-                    <a href="tel:+33665045282">06 65 04 52 82</a>
+                    <a id="lien-telephone" href="tel:+33665045282">06 65 04 52 82</a>
+                    <p id="message-telephone" role="status"></p>
                 </div>
 
                 <div class="coordonnee">
@@ -196,6 +197,16 @@
         listeProjets.addEventListener("scroll", mettreAJourFleches);
         window.addEventListener("resize", mettreAJourFleches);
         mettreAJourFleches();
+
+        // Sur téléphone, le lien lance l'appel ; on copie aussi le numéro
+        // pour les ordinateurs sans application d'appel.
+        document.querySelector("#lien-telephone").addEventListener("click", () => {
+            const message = document.querySelector("#message-telephone");
+
+            navigator.clipboard?.writeText("06 65 04 52 82")
+                .then(() => { message.textContent = "Numéro copié"; })
+                .catch(() => { message.textContent = "Copie impossible"; });
+        });
     </script>
 </body>
 </html>
